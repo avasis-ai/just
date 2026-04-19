@@ -36,7 +36,7 @@ fn missing_import_file_error() {
     .arg("a")
     .stderr(
       "
-        error: Could not find source file for import.
+        error: Could not find source file for import
          ——▶ justfile:1:8
           │
         1 │ import './import.justfile'
@@ -119,7 +119,7 @@ fn import_recipes_are_not_default() {
       "import.justfile": "bar:",
     })
     .justfile("import './import.justfile'")
-    .stderr("error: Justfile contains no default recipe.\n")
+    .stderr("error: Justfile contains no default recipe\n")
     .failure();
 }
 

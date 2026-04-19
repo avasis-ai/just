@@ -549,7 +549,7 @@ impl ColorDisplay for Error<'_> {
         let count = Count("argument", *min_arguments);
         write!(
           f,
-          "Recipe `{recipe}` cannot be used as default recipe since it requires at least {min_arguments} {count}.",
+          "Recipe `{recipe}` cannot be used as default recipe since it requires at least {min_arguments} {count}",
         )?;
       }
       Dotenv { dotenv_error, path } => {
@@ -580,22 +580,22 @@ impl ColorDisplay for Error<'_> {
         write!(f, "Editor `{editor}` failed: {status}")?;
       }
       EvalUnknownSubmodule { component, .. } => {
-        write!(f, "Justfile does not contain submodule `{component}`.")?;
+        write!(f, "Justfile does not contain submodule `{component}`")?;
       }
       EvalUnknownSubmoduleOrVariable { component, .. } => {
         write!(
           f,
-          "Justfile does not contain variable or submodule `{component}`."
+          "Justfile does not contain variable or submodule `{component}`"
         )?;
       }
       ExcessInvocations { invocations } => {
         write!(
           f,
-          "Expected 1 command-line recipe invocation but found {invocations}.",
+          "Expected 1 command-line recipe invocation but found {invocations}",
         )?;
       }
       ExpectedSubmoduleButFoundRecipe { path } => {
-        write!(f, "Expected submodule at `{path}` but found recipe.")?;
+        write!(f, "Expected submodule at `{path}` but found recipe")?;
       }
       FilesystemIo { source, path } => {
         write!(f, "I/O error at `{}`: {source}", path.display())?;
@@ -604,7 +604,7 @@ impl ColorDisplay for Error<'_> {
         write!(f, "Recipe `{recipe}` flag `{option}` does not take value",)?;
       }
       FormatCheckFoundDiff => {
-        write!(f, "Formatted justfile differs from original.")?;
+        write!(f, "Formatted justfile differs from original")?;
       }
       FunctionCall { function, message } => {
         let function = function.lexeme();
@@ -669,9 +669,9 @@ impl ColorDisplay for Error<'_> {
           path.display()
         )?;
       }
-      MissingImportFile { .. } => write!(f, "Could not find source file for import.")?,
+      MissingImportFile { .. } => write!(f, "Could not find source file for import")?,
       MissingModuleFile { module } => {
-        write!(f, "Could not find source file for module `{module}`.")?;
+        write!(f, "Could not find source file for module `{module}`")?;
       }
       MissingOption { recipe, option } => {
         write!(f, "Recipe `{recipe}` requires option `{option}`")?;
@@ -682,9 +682,9 @@ impl ColorDisplay for Error<'_> {
           "Passing multiple short options (`-{options}`) in one argument is not supported"
         )?;
       }
-      NoChoosableRecipes => write!(f, "Justfile contains no choosable recipes.")?,
-      NoDefaultRecipe => write!(f, "Justfile contains no default recipe.")?,
-      NoRecipes => write!(f, "Justfile contains no recipes.")?,
+      NoChoosableRecipes => write!(f, "Justfile contains no choosable recipes")?,
+      NoDefaultRecipe => write!(f, "Justfile contains no default recipe")?,
+      NoRecipes => write!(f, "Justfile contains no recipes")?,
       NotConfirmed { recipe } => {
         write!(f, "Recipe `{recipe}` was not confirmed")?;
       }
@@ -846,7 +846,7 @@ impl ColorDisplay for Error<'_> {
       UnstableFeature { unstable_feature } => {
         write!(
           f,
-          "{unstable_feature} Invoke `just` with `--unstable`, set the `JUST_UNSTABLE` environment variable, or add `set unstable` to your `justfile` to enable unstable features.",
+          "{unstable_feature} Invoke `just` with `--unstable`, set the `JUST_UNSTABLE` environment variable, or add `set unstable` to your `justfile` to enable unstable features",
         )?;
       }
       WriteJustfile { justfile, io_error } => {

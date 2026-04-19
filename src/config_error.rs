@@ -17,7 +17,7 @@ pub(crate) enum ConfigError {
   #[snafu(display("Failed to parse request: {source}"))]
   RequestParse { source: serde_json::Error },
   #[snafu(display(
-    "Path-prefixed recipes may not be used with `--working-directory` or `--justfile`."
+    "Path-prefixed recipes may not be used with `--working-directory` or `--justfile`"
   ))]
   SearchDirConflict,
   #[snafu(display(
